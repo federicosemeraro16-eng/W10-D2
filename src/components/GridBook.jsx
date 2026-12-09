@@ -1,8 +1,9 @@
-import { useState } from 'react'
-import fantasy from '../data/fantasy.json'
-import './App.css'
+import { useState } from 'react';
+import fantasy from '../data/fantasy.json';
+import { Container,Row,Col,Form, FormLabel, ButtonGroup, Button } from 'react-bootstrap';
+import SingleBook from "./SingleBook";
 
-function GridBook() {
+function GridBook({selectBook}) {
   const [books, setBooks] = useState(fantasy)
   const [query, setQuery] = useState('')
   const [filterOption, setFilterOption] = useState('')
@@ -42,6 +43,34 @@ function GridBook() {
 
   return (
     <>
+      <Container as='main' className="mt-4">
+        <Row>
+          <Col xs={8}>
+            <FormLabel>Cerca un libro</FormLabel>
+            <Form.Control className='mb-2 w-75' placeholder="Titolo..." value={query} onChange={(e) => setQuery( e.target.value )} /></Col>
+          <Col xs={4}>
+            <FormLabel>Prezzo Massimo : </FormLabel>
+            <Form.Select value={filterOption} onChange={(e) => setFilterOption( e.target.value )}>
+              {options.map((option) => <option value={option.value} key={option.id}>{option.text}</option>)}
+            </Form.Select>
+          </Col>
+
+
+        </Row>
+        <ButtonGroup aria-label="Filter Books buttons">
+          <Button onClick={() => { order('title') }} variant="outline-dark">Titolo</Button>
+          <Button onClick={() => { order('asc') }} variant="outline-dark">Prezzo &uarr;</Button>
+          <Button onClick={() => { order('desc') }} variant="outline-dark">Prezzo &darr;</Button>
+        </ButtonGroup>
+        <p className="mt-2">{filteredBooks.length} Libri trovati</p>
+        <Row className="mt-3">
+          {filteredBooks.map((book) => (
+            <Col key={book.asin} xs={12} md={4} xl={3} className="mb-4">
+              <SingleBook book={book} selectBook={selectBook} />
+            </Col>
+          ))}
+        </Row>
+      </Container>
 
     </>
   )

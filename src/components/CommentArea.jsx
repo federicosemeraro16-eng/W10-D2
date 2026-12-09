@@ -42,20 +42,23 @@ const CommentArea = ({ asinId }) => {
     }
     setError(null);
     setSuccess(false);
-    const response = await fetch(`${baseUrl}/comments/`, {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        Authorization: `Bearer ${Token}`,
-      },
-      body: JSON.stringify({ ...newReview, elementId: asinId }),
-    });
-    if (!response.ok) throw new Error(`Errore: ${response.status}`);
-    const saved = await response.json();
-    setReviews([...reviews, saved]);
-    setSuccess(true)
+    try {
+      const response = await fetch(`${baseUrl}/comments/`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${Token}`,
+        },
+        body: JSON.stringify({ ...newReview, elementId: asinId }),
+      });
+      if (!response.ok) throw new Error(`Errore: ${response.status}`);
+      const saved = await response.json();
+      setReviews([...reviews, saved]);
+      setSuccess(true)
 
-
+    } catch (error) {
+      setError(error.message)
+    }
   };
 
   const deleteReview = async (id) => {
@@ -76,7 +79,7 @@ const CommentArea = ({ asinId }) => {
     <>
       <MyForm sendReview={sendReview} />
       {success && <Alert variant="success" className="mt-3">Recensione inviata!</Alert>}
-      {error && <Alert variant="warning" className="mt-3">Errore: {error}</Alert>}
+      {error && <Alert variant="warning" className="mt-3">{error}</Alert>}
       <MyListGroup deleteReview={deleteReview} reviews={reviews} isLoading={isLoading} />
     </>
   )
