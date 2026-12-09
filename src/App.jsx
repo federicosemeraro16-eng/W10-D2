@@ -3,19 +3,17 @@ import './App.css'
 import MyFooter from './components/fixed_components/MyFooter';
 import MyNavbar from './components/fixed_components/MyNavbar';
 import Welcome from './components/fixed_components/Welcome';
-import GridBooks from './components/GridBooks';
+import GridBooks from './components/GridBook';
 import CommentArea from './components/CommentArea';
+import MyListGroup from './components/MyListGroup';
 import { Row,Container,Col} from 'react-bootstrap';
 
-
-
-import './App.css'
 
 function App() {
   const [bookSelected, setSelected] = useState(null);
 
   const selectBook =(asin)=>{
-    setSelected(book)
+    setSelected(asin)
   }
 
   return (

@@ -2,6 +2,7 @@ import { useState } from 'react';
 import fantasy from '../data/fantasy.json';
 import { Container,Row,Col,Form, FormLabel, ButtonGroup, Button } from 'react-bootstrap';
 import SingleBook from "./SingleBook";
+import './GridBook.css'
 
 function GridBook({selectBook}) {
   const [books, setBooks] = useState(fantasy)
